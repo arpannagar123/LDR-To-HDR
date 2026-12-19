@@ -35,6 +35,25 @@ run_inference.py                  Trained-model command-line inference
 run_approximate_inference.py      Optional non-AI comparison tool
 ```
 
+## Clone the project
+
+Install Git and Git LFS, then run these commands in PowerShell:
+
+```powershell
+git lfs install
+git clone https://github.com/arpannagar123/LDR-To-HDR.git
+cd LDR-To-HDR
+git lfs pull
+```
+
+Git LFS downloads the trained model weights. Check that the `.pt` files are megabytes in size rather than small pointer files:
+
+```powershell
+Get-ChildItem -Recurse -Filter *.pt | Select-Object FullName, Length
+```
+
+The processed training dataset and generated inference results are excluded from the repository. Download HDRTV1K separately if you plan to retrain.
+
 ## 1. Environment
 
 Use the project's Python environment:
@@ -47,7 +66,7 @@ The training environment needs PyTorch, OpenCV, NumPy, pandas, and tqdm. The web
 
 ## 2. Prepare paired data
 
-The included HDRTV1K files are in `HDRTV1K_Dataset/train_sdr` and `HDRTV1K_Dataset/train_hdr`. If you need to rebuild the processed patches and metadata:
+Download [HDRTV1K](https://huggingface.co/datasets/chxy95/HDRTV1K) and place the paired training images in `HDRTV1K_Dataset/train_sdr` and `HDRTV1K_Dataset/train_hdr`. To rebuild the processed patches and metadata:
 
 ```powershell
 .\.venv\Scripts\python.exe prepare_hdrtv1k.py --dataset_dir ".\HDRTV1K_Dataset" --output_dir ".\processed_dataset"

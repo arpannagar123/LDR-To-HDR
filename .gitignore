@@ -1,0 +1,10 @@
+processed_dataset/
+inference_results/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.pytest_cache/
+*.log
+.env

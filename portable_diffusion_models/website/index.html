@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10130f">
+    <title>Lumen — Diffusion SDR to HDR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Lumen home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>LUMEN<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-note"><span id="model-indicator" class="online-dot"></span><span id="model-status">CHECKING AI MODEL</span></div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DIFFUSION WORKSHOP <span class="eyebrow-index">01 / 01</span></div>
+          <h1>Bring your images<br>into the <span>light.</span></h1>
+          <p class="intro-copy">Pretrained GM-Diffusion and Conditional Diffusion models reconstruct PQ HDR images locally.<br class="desktop-break"> Your image stays on this computer.</p>
+        </section>
+
+        <section class="workspace" aria-label="SDR to HDR converter">
+          <div class="panel-heading">
+            <div class="step-number">01</div>
+            <div>
+              <h2>Choose an image</h2>
+              <p>Start with a JPG, PNG, WebP, or BMP</p>
+            </div>
+            <div class="format-tag">OUTPUT <span>.HDR</span></div>
+          </div>
+
+          <form id="convert-form">
+            <label id="drop-zone" class="drop-zone" for="image-input" tabindex="0">
+              <input id="image-input" name="image" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp" hidden>
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M6 20v6h20v-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="drop-title" id="drop-title">Drop your image here</span>
+              <span class="drop-subtitle" id="drop-subtitle">or <span>browse files</span> from your computer</span>
+              <span class="file-limit">PNG · JPG · WEBP · BMP</span>
+            </label>
+
+            <label class="model-choice" for="model-select">
+              <span class="control-copy">
+                <span class="control-title">Diffusion model</span>
+                <span class="control-description">Choose pretrained GM-Diffusion (Gain-Map) or Conditional Diffusion</span>
+              </span>
+              <select id="model-select" name="model">
+                <option value="gm-diffusion">GM-Diffusion (Gain-Map SOTA)</option>
+                <option value="diffusion">Conditional Diffusion</option>
+              </select>
+            </label>
+
+            <div class="output-note">
+              <div class="control-copy">
+                <span class="control-title">HDR output</span>
+                <span class="control-description">Model-predicted Rec.2020 PQ, saved as linear Radiance HDR</span>
+              </div>
+              <span class="output-tag">RADIANCE RGBE</span>
+            </div>
+
+            <button id="convert-button" class="convert-button" type="submit" disabled>
+              <span class="button-label">Create HDR image</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <p id="status" class="status" role="status" aria-live="polite">Checking for pretrained diffusion models…</p>
+
+          <section id="result" class="result" hidden>
+            <div class="result-heading">
+              <div>
+                <div class="eyebrow result-eyebrow"><span class="online-dot"></span> CONVERSION COMPLETE</div>
+                <h2>Your image, expanded.</h2>
+                <p id="result-details"></p>
+              </div>
+              <a id="download-link" class="download-button" href="#">
+                Download HDR <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div class="comparison-frame">
+              <img id="preview-image" class="comparison-hdr" alt="Tone-mapped HDR preview">
+              <img id="source-image" class="comparison-sdr" alt="Original SDR image">
+              <input id="comparison-slider" class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Comparison slider: move to reveal the HDR preview">
+              <div class="comparison-divider" aria-hidden="true"><span class="comparison-handle">↔</span></div>
+            </div>
+            <div class="comparison-labels"><span>ORIGINAL SDR</span><span>HDR PREVIEW · TONE-MAPPED</span></div>
+            <p class="comparison-help">Drag the divider or use the arrow keys to compare.</p>
+          </section>
+        </section>
+
+        <section class="process-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p><strong>HDR reconstruction, not a brightness filter</strong><br>The model predicts HDRTV1K's PQ-encoded Rec.2020 target. Downloads are scene-linear Radiance HDR; the on-page comparison is tone-mapped for SDR screens. Use an HDR-capable image viewer to inspect HDR highlights. Results are estimates and cannot recover details clipped in the source.</p>
+        </section>
+      </main>
+
+      <footer><span>MADE FOR THE DETAILS IN THE LIGHT</span><span>RUNNING LOCALLY · NOTHING UPLOADED</span></footer>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
